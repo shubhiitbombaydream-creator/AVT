@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>This is for you Priyeee 💖</title>
+<meta name="claude:search" content="A New Year love greeting page for Priyeee. The visitor opens a pink envelope, plays a song, looks at memory photos, accepts a promise and reads love letters. Soft pink design with floating hearts and two cute characters.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe8f0;--card:#fff8fb;--ink:#5a1735;--pink:#e83e7f;--blue:#2563d9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2b0b1b;--card:#44142c;--ink:#ffe3ee;--pink:#ff6fa5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2b0b1b;--card:#44142c;--ink:#ffe3ee;--pink:#ff6fa5;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.7 Quicksand,sans-serif;text-align:center}
+main{max-width:460px;margin:auto;padding:0 18px}
+section{padding:36px 0}
+[hidden]{display:none!important}
+h1,h2,.script{font-family:'Dancing Script',cursive;line-height:1.3;margin:0 0 18px}
+h1{font-size:2.5rem;color:var(--pink)}h2{font-size:2rem}.script{font-size:1.6rem}
+.box{background:var(--card);border:3px solid var(--pink);border-radius:28px;padding:22px;margin-bottom:22px}
+button{font:700 1.05rem Quicksand,sans-serif;border:0;border-radius:99px;padding:12px 30px;background:var(--pink);color:#fff;cursor:pointer;margin-top:14px}
+.env{position:relative;border-radius:14px;padding:80px 20px 44px;overflow:visible}
+.env::before{content:"";position:absolute;inset:0 0 auto;height:70px;background:var(--pink);opacity:.3;clip-path:polygon(0 0,100% 0,50% 100%)}
+.blue{background:var(--blue)}
+.hand{display:inline-block;font-size:2.6rem;position:absolute;margin:30px 0 0 -12px;animation:tap .8s infinite alternate;pointer-events:none}
+@keyframes tap{to{transform:translate(-8px,-12px) scale(.9)}}
+img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;border:3px solid var(--pink);display:block}
+.ph{display:grid;place-items:center;border-style:dashed}
+.plate{width:190px;height:190px;margin:0 auto 14px;border-radius:50%;border:10px double var(--pink);overflow:hidden;display:grid;place-items:center;font-size:4rem}
+.plate img{width:100%;height:100%;border:0;border-radius:50%;aspect-ratio:1}
+.spin{animation:spin 8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.beat,.float{display:inline-block;margin-left:6px}.beat{animation:beat .9s ease-in-out infinite}.float{animation:float 1.8s ease-in-out infinite alternate}
+@keyframes beat{40%{transform:scale(1.45)}}@keyframes float{to{transform:translateY(-10px) rotate(18deg)}}
+#mem img{aspect-ratio:auto;height:auto}
+.letter{text-align:left}.letter li{margin-bottom:8px}
+.fly{position:fixed;pointer-events:none;z-index:9;animation:fly 1.8s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(.4)}to{transform:translate(var(--x),var(--y)) scale(1.4);opacity:0}}
+svg{width:100%;max-width:280px}
+.happy .kid{animation:jump .45s infinite alternate}.happy .b{animation-delay:.22s}
+@keyframes jump{to{transform:translateY(-18px)}}
+@media(prefers-reduced-motion:reduce){.spin,.hand,.beat,.float,.happy .kid{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="s1">
+  <h1>This is for you Priyeee 💖💖</h1>
+  <p class="script">Ek chhota sa surprise hai <span class="beat">💗</span><span class="float">💕</span></p>
+  <div class="box env" id="env">
+    <p class="script">💌 A special invitation for you</p>
+    <button class="blue" id="accept">Accept</button><span class="hand" aria-hidden="true">👆</span>
+  </div>
+  <div id="quote" hidden>
+    <h2>Happy New Year Priyeee 🕚❤️</h2>
+    <div class="box script">“Saal badal jayega, yug badal jayega, par mera dil har baar aapko hi chunega.”</div>
+    <button data-next="music">Next</button>
+  </div>
+</section>
+
+<section id="music" hidden>
+  <h2>Our favourite music 🎶</h2>
+  <div class="box">
+    <div class="plate" id="plate"><img src="radha.png" alt="Radha Krishna" onerror="this.replaceWith('🦚')"></div>
+    <p class="script">Tum Hi Tum (Radha Krishna)</p>
+    <audio id="song" src="song.mp3" preload="auto"></audio>
+    <button id="play">▶ Play</button>
+    <p id="msg" role="status"></p>
+  </div>
+  <button id="afterSong" data-next="ask" hidden>Next</button>
+</section>
+
+<section id="ask" hidden>
+  <h2>Are you excited to see some of our memories?</h2>
+  <button data-next="mem" data-burst="🫧">Yes 🥰</button>
+</section>
+
+<section id="mem" hidden>
+  <div class="box"><h2>Our first Hello 👋</h2><img src="image.png" alt="Our first Hello"></div>
+  <div class="box"><h2>Our first wishes 🌠</h2><img src="image2.png" alt="Our first wishes"></div>
+  <div class="box"><h2>Our late night talks 🌙</h2><img src="image3.png" alt="Our late night talks"></div>
+  <div class="box"><h2>Our Proposals 💝</h2><img src="image4.png" alt="Our Memories"></div>
+  <h2>Will you make me a promise? 🤞</h2>
+  <div class="box"><button data-next="promise">Yes 💗</button></div>
+</section>
+
+<section id="promise" hidden>
+  <div class="box letter">
+    <p class="script">Meri pyaari Vidya,</p>
+    <p>Bas kuchh chhote se promises :</p>
+    <ul>
+      <li>Chahe kuchh bhi ho jaye ham dono ek dusre ka sath kabhi nahi chhodenge.</li>
+      <li>Ham problems ko sath me milkar solve karenge.</li>
+      <li>Ham dono kabhi ek dusre ka vishwas nhi todenge </li>
+      <li>Ham dono apne har khushi aur har pareshani ko aapas me share karenge.</li>
+    </ul>
+    <p class="script">Sirf aapka,<br>Adarsh ❤️</p>
+  </div>
+  <div class="box"><button id="ipromise">I promise 🤝</button></div>
+</section>
+
+<section id="y2027" hidden>
+  <h2>Are you ready to enter 2027 with me? ✨</h2>
+  <svg id="kids" viewBox="0 0 240 150" role="img" aria-label="Do cute characters haath pakde hue">
+    <g class="kid a"><path d="M45 145q5-65 30-65t30 65z" fill="#4a7fe0"/><circle cx="75" cy="55" r="30" fill="#ffd3b0"/><path d="M45 52q2-32 32-30t28 28q-25-2-38-14q-6 12-22 16" fill="#3b2017"/><path d="M60 57q5-7 10 0M80 57q5-7 10 0M66 68q9 9 18 0" fill="none" stroke="#3b2017" stroke-width="3" stroke-linecap="round"/></g>
+    <g class="kid b"><circle cx="165" cy="55" r="36" fill="#3b2017"/><path d="M130 145q10-65 35-65t35 65z" fill="#e83e7f"/><circle cx="165" cy="58" r="28" fill="#ffd3b0"/><path d="M150 57q5-7 10 0M170 57q5-7 10 0M156 70q9 9 18 0" fill="none" stroke="#3b2017" stroke-width="3" stroke-linecap="round"/><text x="180" y="34" font-size="20">🌸</text></g>
+    <path d="M95 108q25 18 48 0" fill="none" stroke="#ffd3b0" stroke-width="9" stroke-linecap="round"/><text x="109" y="112" font-size="20">❤️</text>
+  </svg>
+  <div class="box"><button id="excited">Yes, I’m so excited! 🎉</button></div>
+  <button id="toLast" data-next="last" hidden>Next</button>
+</section>
+
+<section id="last" hidden>
+  <div class="box letter">
+    <p class="script">My dearest Priyeee,</p>
+    <p>I hope you become successful as soon as possible. 🌟 Aapka har sapna poora ho, aur main sabse aage khada hokar aapke liye taali bajaun.</p>
+    <p>Aap meri subah ki pehli khushi ho aur raat ki aakhri soch. 2027 mein bhi mujhe bas aapka haath, aapki hasi aur aapki baatein chahiye.</p>
+    <p class="script">I love youuuuuuu meri Priyeee 💖</p>
+  </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function burst(icons){for(let i=0;i<40;i++){const s=document.createElement('span');s.className='fly';s.textContent=icons[i%icons.length];s.style.cssText=`left:50%;top:50%;font-size:${18+Math.random()*24}px;--x:${(Math.random()-.5)*100}vw;--y:${(Math.random()-.5)*100}vh`;document.body.append(s);setTimeout(()=>s.remove(),1900)}}
+function show(id){const e=$(id);e.hidden=false;setTimeout(()=>e.scrollIntoView({behavior:'smooth'}),60)}
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{if(b.dataset.burst)burst([b.dataset.burst,'💗']);show(b.dataset.next)});
+$('accept').onclick=()=>{$('env').hidden=true;$('quote').hidden=false;burst(['💖','✨'])};
+document.querySelectorAll('section img:not(.plate img)').forEach(i=>{const f=()=>{const d=document.createElement('div');d.className='ph';d.textContent='📷 '+i.getAttribute('src');i.replaceWith(d)};i.onerror=f;if(i.complete&&!i.naturalWidth)f()});
+const song=$('song');
+function noSong(){$('msg').textContent='Gaana abhi add nahi hua (song.mp3).';$('afterSong').hidden=false}
+$('play').onclick=()=>{if(song.paused){song.play().then(()=>{$('play').textContent='⏸ Pause';$('plate').classList.add('spin')}).catch(noSong)}else{song.pause();$('play').textContent='▶ Play';$('plate').classList.remove('spin')}};
+song.onended=()=>{$('play').textContent='▶ Play again';$('plate').classList.remove('spin');$('afterSong').hidden=false};
+$('ipromise').onclick=e=>{e.target.disabled=true;burst(['💖','😘','🥰','💕']);setTimeout(()=>{show('y2027');burst(['💘','❤️'])},1500)};
+$('excited').onclick=()=>{$('kids').classList.add('happy');$('toLast').hidden=false;burst(['🎉','💖'])};
+</script>
+</body>
+</html>
