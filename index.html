@@ -39,6 +39,7 @@ svg{width:100%;max-width:280px}
 .happy .kid{animation:jump .45s infinite alternate}.happy .b{animation-delay:.22s}
 @keyframes jump{to{transform:translateY(-18px)}}
 @media(prefers-reduced-motion:reduce){.spin,.hand,.beat,.float,.happy .kid{animation:none}}
+.frame{display:block;width:100%;aspect-ratio:4/3;border:3px solid var(--pink);border-radius:18px;background:#2a0a1e}
 </style>
 </head>
 <body>
@@ -52,7 +53,7 @@ svg{width:100%;max-width:280px}
   </div>
   <div id="quote" hidden>
     <h2>Happy New Year Priyeee 🕚❤️</h2>
-    <div class="box script">“Saal badal jayega, yug badal jayega, par mera dil har baar aapko hi chunega.”</div>
+    <div class="box script">“Saal badalta rahega, Yug badalta rahega, par mera dil har saal aapko hi chunega.”</div>
     <button data-next="music">Next</button>
   </div>
 </section>
@@ -78,7 +79,7 @@ svg{width:100%;max-width:280px}
   <div class="box"><h2>Our first Hello 👋</h2><img src="image.png" alt="Our first Hello"></div>
   <div class="box"><h2>Our first wishes 🌠</h2><img src="image2.png" alt="Our first wishes"></div>
   <div class="box"><h2>Our late night talks 🌙</h2><img src="image3.png" alt="Our late night talks"></div>
-  <div class="box"><h2>Our Proposals 💝</h2><img src="image4.png" alt="Our Memories"></div>
+  <div class="box"><h2>Our Memories 📸</h2><img src="image4.png" alt="Our Memories"></div>
   <h2>Will you make me a promise? 🤞</h2>
   <div class="box"><button data-next="promise">Yes 💗</button></div>
 </section>
@@ -86,12 +87,12 @@ svg{width:100%;max-width:280px}
 <section id="promise" hidden>
   <div class="box letter">
     <p class="script">Meri pyaari Vidya,</p>
-    <p>Bas kuchh chhote se promises :</p>
+    <p>Bas kuchh chhote se promises:</p>
     <ul>
-      <li>Chahe kuchh bhi ho jaye ham dono ek dusre ka sath kabhi nahi chhodenge.</li>
+      <li>Chahe kuchh bhi ho jaye, Ham dono ek dusre ka sath kabhi nhi chhodenge.</li>
+      <li>Ham dono kabhi ek dusre ka vishwas nhi todenge.</li>
       <li>Ham problems ko sath me milkar solve karenge.</li>
-      <li>Ham dono kabhi ek dusre ka vishwas nhi todenge </li>
-      <li>Ham dono apne har khushi aur har pareshani ko aapas me share karenge.</li>
+      <li>Ham dono apne har khusi aur har pareshani ko aapas me share karenge.</li>
     </ul>
     <p class="script">Sirf aapka,<br>Adarsh ❤️</p>
   </div>
@@ -116,6 +117,46 @@ svg{width:100%;max-width:280px}
     <p>Aap meri subah ki pehli khushi ho aur raat ki aakhri soch. 2027 mein bhi mujhe bas aapka haath, aapki hasi aur aapki baatein chahiye.</p>
     <p class="script">I love youuuuuuu meri Priyeee 💖</p>
   </div>
+  <button data-next="walkq">Next</button>
+</section>
+
+<section id="walkq" hidden>
+  <h2>Can we walk together? 👫</h2>
+  <button id="walkyes">Yes, I’m so excited! 🥰</button>
+</section>
+
+<section id="walkSec" hidden>
+  <iframe class="frame" id="walkFrame" title="Love walk" allow="autoplay"></iframe>
+  <button id="walkNext" data-next="sleepq" data-burst="💖" hidden>Next</button>
+</section>
+
+<section id="sleepq" hidden>
+  <h2>Would you like to see what I listen to before going to sleep? 🌙</h2>
+  <button data-next="sleepSec">Of course 💕</button>
+</section>
+
+<section id="sleepSec" hidden>
+  <div class="box">
+    <p class="script">What I listen to before I sleep 🎧</p>
+    <audio id="sleepAudio" src="sleep.mp3" preload="auto"></audio>
+    <button id="sleepPlay">▶ Play</button>
+    <p id="sleepMsg" role="status"></p>
+  </div>
+  <button id="sleepNext" data-next="langq" hidden>Next</button>
+</section>
+
+<section id="langq" hidden>
+  <h2>Are you ready to see my proposal in 70+ languages? 💍</h2>
+  <button id="langyes">Yes 💖</button>
+</section>
+
+<section id="flowerSec" hidden>
+  <h1>I love you Priyeee</h1>
+  <iframe class="frame" id="flowerFrame" title="I love you in many languages"></iframe>
+  <p class="script">Will you be mine?</p>
+  <button class="mine">Yes ❤️</button> <button class="mine">Of course 🌹</button>
+  <p class="script" id="forever" aria-live="polite"></p>
+  <p class="script">Made with love - Yours Adarsh ❤️</p>
 </section>
 </main>
 <script>
@@ -130,7 +171,4 @@ function noSong(){$('msg').textContent='Gaana abhi add nahi hua (song.mp3).';$('
 $('play').onclick=()=>{if(song.paused){song.play().then(()=>{$('play').textContent='⏸ Pause';$('plate').classList.add('spin')}).catch(noSong)}else{song.pause();$('play').textContent='▶ Play';$('plate').classList.remove('spin')}};
 song.onended=()=>{$('play').textContent='▶ Play again';$('plate').classList.remove('spin');$('afterSong').hidden=false};
 $('ipromise').onclick=e=>{e.target.disabled=true;burst(['💖','😘','🥰','💕']);setTimeout(()=>{show('y2027');burst(['💘','❤️'])},1500)};
-$('excited').onclick=()=>{$('kids').classList.add('happy');$('toLast').hidden=false;burst(['🎉','💖'])};
-</script>
-</body>
-</html>
+const PAGES={"walk": "<!doctype html>\n<html lang=\"hi-Latn\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<title>Love walk<\/title>\n<meta name=\"claude:search\" content=\"A 3D cartoon love story. Slide open a pink curtain to watch two characters meet where two roads join, hold hands and walk towards the setting sun.\">\n<style>\n:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}\nhtml,body{margin:0;height:100%;overflow:hidden;background:#ff9a76;font-family:system-ui,sans-serif}\ncanvas{display:block;position:fixed;inset:0}\n#c{position:fixed;inset:0;touch-action:pan-y;cursor:grab;z-index:2}\n.h{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#ff5c9d 0,#ff8fbd 22px,#e8407f 46px);transition:transform 1.4s ease-in-out}\n#l{left:0}#r{right:0}\n.open #l{transform:translateX(-101%)}.open #r{transform:translateX(101%)}\n.open{pointer-events:none}\nbutton{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;border:0;border-radius:99px;padding:16px 28px;font:700 1.2rem system-ui;background:#fff;color:#d6246e;transition:opacity .4s}\n.open button{opacity:0;visibility:hidden}\n<\/style>\n<\/head>\n<body>\n<div id=\"c\"><div class=\"h\" id=\"l\"><\/div><div class=\"h\" id=\"r\"><\/div><button id=\"b\">👈 Slide this 👉<\/button><\/div>\n<audio id=\"au\" preload=\"auto\" src=\"data:audio/mpeg;base64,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
